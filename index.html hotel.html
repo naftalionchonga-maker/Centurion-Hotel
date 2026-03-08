@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centurion Hotel Kenya | Book Direct & Save</title>
+    <meta name="description" content="High-end venue feel at a competitive local hotel price. Centurion Hotel Kenya offers premium rooms, free Wi-Fi, and warm hospitality just off Thika Super Highway, Juja.">
+    <meta property="og:title" content="Centurion Hotel Kenya | Premium Stays in Juja">
+    <meta property="og:description" content="Experience comfort and the heart of Kenya. Book direct to save up to 15% on your stay.">
+    <meta property="og:type" content="website">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-dark: #1a1a2e;
+            --primary-dark-light: #252542;
+            --accent-gold: #c9a44a;
+            --accent-gold-hover: #b5923f;
+            --warm-white: #faf7f2;
+            --earth-tone: #8b6f47;
+            --earth-tone-light: #e6dfd5;
+            --text-dark: #333333;
+            --text-light: #ffffff;
+            --success: #2e7d32;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Nunito', sans-serif;
+            --transition: all 0.3s ease-in-out;
+            --shadow-sm: 0 4px 6px rgba(0,0,0,0.05);
+            --shadow-md: 0 10px 20px rgba(0,0,0,0.1);
+            --shadow-lg: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            background-color: var(--warm-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-padding {
+            padding: 5rem 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Utility: Fade In Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in.appear {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: var(--transition);
+            font-family: var(--font-body);
+        }
+
+        .btn-gold {
+            background-color: var(--accent-gold);
+            color: var(--primary-dark);
+            box-shadow: 0 4px 15px rgba(201, 164, 74, 0.4);
+        }
+
+        .btn-gold:hover {
+            background-color: var(--accent-gold-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(201, 164, 74, 0.6);
+        }
+
+        .btn-outline-white {
+            background-color: transparent;
+            color: var(--text-light);
+            border-color: var(--text-light);
+        }
+
+        .btn-outline-white:hover {
+            background-color: var(--text-light);
+            color: var(--primary-dark);
+        }
+
+        .btn-outline-gold {
+            background-color: transparent;
+            color: var(--accent-gold);
+            border-color: var(--accent-gold);
+        }
+
+        .btn-outline-gold:hover {
+            background-color: var(--accent-gold);
+            color: var(--primary-dark);
+        }
+
+        /* 1. STICKY NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.2rem 0;
+            z-index: 1000;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background-color: var(--primary-dark);
+            box-shadow: var(--shadow-md);
+            padding: 0.8rem 0;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+        }
+
+        .nav-links a:not(.btn)::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:not(.btn):hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        /* 2. HERO SECTION (Updated with exterior image background) */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            overflow: hidden;
+            background-image: linear-gradient(135deg, rgba(26, 26, 46, 0.85) 0%, rgba(42, 32, 27, 0.7) 100%), url('exterior-building.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p.subheadline {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .urgency-text {
+            font-size: 0.9rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-down a {
+            color: var(--text-light);
+            font-size: 2rem;
+            opacity: 0.7;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-15px) translateX(-50%); }
+            60% { transform: translateY(-7px) translateX(-50%); }
+        }
+
+        /* 3. TRUST BAR */
+        .trust-bar {
+            background-color: var(--primary-dark-light);
+            padding: 2rem 0;
+            color: var(--text-light);
+            position: relative;
+            z-index: 10;
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .trust-item h3 {
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin-bottom: 0.2rem;
+            font-family: var(--font-body);
+        }
+
+        .trust-item p {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* 4. ROOMS & RATES SECTION */
+        .rooms-section {
+            background-color: var(--warm-white);
+        }
+
+        .section-header {
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .room-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .room-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+        }
+
+        .room-image {
+            height: 280px;
+            position: relative;
+            overflow: hidden;
+            background-color: #e0d8cc;
+        }
+
+        .room-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .room-card:hover .room-image img {
+            transform: scale(1.05);
+        }
+
+        .room-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .badge-value { background-color: var(--earth-tone); color: #fff; }
+        .badge-popular { background-color: var(--accent-gold); color: var(--primary-dark); }
+
+        .room-details {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .room-details h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .room-price {
+            font-size: 1.4rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-family: var(--font-heading);
+        }
+
+        .room-price span {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: 400;
+            font-family: var(--font-body);
+        }
+
+        .room-features {
+            margin-bottom: 1.5rem;
+            color: #555;
+            font-size: 0.95rem;
+            flex-grow: 1;
+        }
+
+        .room-features li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .room-features li::before {
+            content: "✓";
+            color: var(--accent-gold);
+            font-weight: bold;
+        }
+
+        .ota-hint {
+            text-align: center;
+            color: var(--primary-dark);
+            background: rgba(201, 164, 74, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        /* 5. HOTEL GALLERY & AMENITIES SECTION */
+        .amenities-section {
+            background-color: #fff;
+        }
+
+        /* 4-Grid Facilities Visual Showcase */
+        .facilities-showcase {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .showcase-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 300px;
+            box-shadow: var(--shadow-md);
+            background-color: #e0d8cc;
+        }
+
+        .showcase-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .showcase-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .showcase-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(to top, rgba(26,26,46,0.95), transparent);
+            padding: 2rem 1.5rem 1.5rem;
+            color: var(--text-light);
+            pointer-events: none;
+        }
+
+        .showcase-overlay h4 {
+            margin: 0 0 0.3rem 0;
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+        }
+        
+        .showcase-overlay p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* Dining Promo Section */
+        .dining-promo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            background-color: var(--earth-tone-light);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 4rem;
+            align-items: center;
+        }
+
+        .promo-text {
+            padding: 3rem;
+        }
+
+        .promo-text h3 {
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .promo-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: #444;
+        }
+
+        .promo-image {
+            height: 100%;
+            min-height: 400px;
+            position: relative;
+            background-color: #fff;
+        }
+
+        .promo-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Contain the flyer so it isn't cropped weirdly */
+            padding: 1rem;
+        }
+
+        /* Amenities Grid */
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .amenity-card {
+            background: var(--warm-white);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .amenity-card:hover {
+            border-color: var(--accent-gold);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-5px);
+        }
+
+        .amenity-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .amenity-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-dark);
+        }
+
+        .amenity-card p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* 6. EXPLORE SECTION */
+        .explore-section {
+            background-color: var(--earth-tone-light);
+        }
+
+        .explore-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .explore-card {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .explore-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .explore-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+            font-family: var(--font-body);
+            color: var(--primary-dark);
+        }
+
+        .explore-card p {
+            font-size: 0.85rem;
+            color: var(--earth-tone);
+            font-weight: 600;
+        }
+
+        /* 7. REVIEWS SECTION */
+        .reviews-section {
+            background-color: var(--warm-white);
+        }
+
+        .rating-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #fff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 2rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .stars { color: #fbbc04; }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+
+        .review-card::before {
+            content: "“";
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 4rem;
+            font-family: var(--font-heading);
+            color: rgba(201, 164, 74, 0.2);
+            line-height: 1;
+        }
+
+        .review-text {
+            font-size: 1rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+            color: #444;
+        }
+
+        .reviewer-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .reviewer-name {
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .review-date {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* 8. DIRECT BOOKING SECTION */
+        .booking-section {
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+        }
+
+        .booking-section .section-header h2 {
+            color: var(--accent-gold);
+        }
+
+        .booking-section .section-header p {
+            color: var(--text-light);
+        }
+
+        .booking-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .booking-benefits ul {
+            margin-bottom: 2rem;
+        }
+
+        .booking-benefits li {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .booking-benefits li::before {
+            content: "✅";
+            font-size: 1.2rem;
+        }
+
+        .contact-info-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-gold);
+        }
+
+        .contact-info-box p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .booking-form-wrapper {
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 12px;
+            color: var(--text-dark);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .booking-form-wrapper h3 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary-dark);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: #555;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 2px rgba(201, 164, 74, 0.2);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            height: 80px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            margin-top: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .secure-text {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .success-message {
+            display: none;
+            background: rgba(46, 125, 50, 0.1);
+            color: var(--success);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            margin-top: 1rem;
+            border: 1px solid var(--success);
+        }
+
+        /* 9. LOCATION SECTION */
+        .location-section {
+            background-color: var(--warm-white);
+        }
+
+        .location-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .map-wrapper {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            height: 400px;
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .location-details {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .location-details h3 {
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .address-box {
+            margin-bottom: 2rem;
+        }
+
+        .address-box p {
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        /* 10. CTA BANNER */
+        .cta-banner {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #a68433 100%);
+            padding: 4rem 0;
+            text-align: center;
+            color: var(--primary-dark);
+        }
+
+        .cta-banner h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1rem;
+        }
+
+        .cta-banner p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .cta-banner-btns {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        /* 11. FOOTER */
+        .footer {
+            background-color: var(--primary-dark);
+            color: #aaa;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer h4 {
+            color: var(--text-light);
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+
+        .social-icons a:hover {
+            background: var(--accent-gold);
+            color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        /* FLOATING WHATSAPP BUTTON */
+        .float-wa {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: #FFF;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            box-shadow: var(--shadow-lg);
+            z-index: 100;
+            transition: var(--transition);
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+
+        .float-wa:hover {
+            background-color: #1ebe57;
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 1024px) {
+            .trust-grid { grid-template-columns: repeat(2, 1fr); }
+            .explore-grid { grid-template-columns: repeat(2, 1fr); }
+            .facilities-showcase { grid-template-columns: repeat(2, 1fr); }
+            .dining-promo { grid-template-columns: 1fr; }
+            .promo-image { min-height: 300px; }
+            .booking-container { grid-template-columns: 1fr; gap: 2rem; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background-color: var(--primary-dark);
+                flex-direction: column;
+                justify-content: center;
+                gap: 2rem;
+                transition: var(--transition);
+                box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+            }
+
+            .nav-links.active { right: 0; }
+            .hamburger { display: flex; z-index: 1001; }
+            
+            .hamburger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+            .hamburger.active span:nth-child(2) { opacity: 0; }
+            .hamburger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+            .hero h1 { font-size: 2.5rem; }
+            .hero-cta-group { flex-direction: column; }
+            
+            .rooms-grid, .facilities-showcase, .amenities-grid, .reviews-grid, .location-container {
+                grid-template-columns: 1fr;
+            }
+
+            .showcase-item { height: 250px; }
+
+            .form-row { grid-template-columns: 1fr; }
+            .cta-banner-btns { flex-direction: column; padding: 0 20px;}
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+            .float-wa { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. STICKY NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <span>⭐</span> CENTURION HOTEL
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="#rooms">Rooms</a>
+                <a href="#amenities">Amenities</a>
+                <a href="#explore">Explore</a>
+                <a href="#location">Contact</a>
+                <a href="#book" class="btn btn-gold">Book Direct & Save</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION -->
+    <header class="hero" id="home">
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-content fade-in">
+            <div class="hero-badge">⭐ 3.8 · 953 Reviews · Juja, Kenya</div>
+            <h1>Where Comfort Meets the Heart of Kenya</h1>
+            <p class="subheadline">Premium rooms, warm hospitality, and unforgettable experiences — just off Thika Super Highway.</p>
+            <div class="hero-cta-group">
+                <a href="#book" class="btn btn-gold">Book Your Stay</a>
+                <a href="#rooms" class="btn btn-outline-white">View Rooms</a>
+            </div>
+            <p class="urgency-text">✓ Free Cancellation &nbsp; ✓ Best Rate Guaranteed &nbsp; ✓ Instant Confirmation</p>
+        </div>
+        <div class="scroll-down">
+            <a href="#trust">↓</a>
+        </div>
+    </header>
+
+    <!-- 3. TRUST BAR -->
+    <section class="trust-bar" id="trust">
+        <div class="container trust-grid">
+            <div class="trust-item fade-in">
+                <h3><span class="counter" data-target="953">0</span>+</h3>
+                <p>⭐ Happy Guests</p>
+            </div>
+            <div class="trust-item fade-in" style="transition-delay: 0.1s;">
+                <h3><span class="counter" data-target="2">0</span></h3>
+                <p>🏨 Room Categories</p>
+            </div>
+            <div class="trust-item fade-in" style="transition-delay: 0.2s;">
+                <h3>100%</h3>
+                <p>📍 Prime Location</p>
+            </div>
+            <div class="trust-item fade-in" style="transition-delay: 0.3s;">
+                <h3><span class="counter" data-target="15">0</span>%</h3>
+                <p>💸 Direct Booking Savings</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ROOMS & RATES SECTION -->
+    <section class="section-padding rooms-section" id="rooms">
+        <div class="container">
+            <div class="section-header text-center fade-in">
+                <h2>Choose Your Perfect Room</h2>
+                <p>Book direct and get the best guaranteed rate — save up to 15% compared to OTAs.</p>
+            </div>
+            
+            <div class="rooms-grid">
+                <!-- Room 1 (Red Tufted Bed) -->
+                <div class="room-card fade-in">
+                    <div class="room-image">
+                        <!-- Red Tufted Bed Image Inserted Here -->
+                        <img src="bedroom-red.jpg" alt="Standard Double Room featuring a red tufted headboard and mosquito net" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\'><rect width=\'100%\' height=\'100%\' fill=\'%23e0d8cc\'/><text x=\'50%\' y=\'50%\' font-family=\'sans-serif\' font-size=\'18\' fill=\'%231a1a2e\' text-anchor=\'middle\' dy=\'.3em\'>[ Image: bedroom-red.jpg ]</text></svg>'">
+                        <div class="room-badge badge-value">BEST VALUE</div>
+                    </div>
+                    <div class="room-details">
+                        <h3>Standard Double Room</h3>
+                        <div class="room-price">KES 3,754 <span>/ night</span></div>
+                        <ul class="room-features">
+                            <li>1 Double Bed</li>
+                            <li>Free High-Speed Wi-Fi</li>
+                            <li>Free Secure Parking</li>
+                            <li>Air Conditioning</li>
+                            <li>Flat-screen TV</li>
+                        </ul>
+                        <a href="#book" class="btn btn-gold" onclick="selectRoom('Standard Double')">Book This Room</a>
+                    </div>
+                </div>
+
+                <!-- Room 2 (Gold Tufted Bed) -->
+                <div class="room-card fade-in" style="transition-delay: 0.2s;">
+                    <div class="room-image">
+                        <!-- Gold Tufted Bed Image Inserted Here -->
+                        <img src="bedroom-gold.jpg" alt="Executive Double Room featuring a gold tufted headboard and large window" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\'><rect width=\'100%\' height=\'100%\' fill=\'%23e0d8cc\'/><text x=\'50%\' y=\'50%\' font-family=\'sans-serif\' font-size=\'18\' fill=\'%231a1a2e\' text-anchor=\'middle\' dy=\'.3em\'>[ Image: bedroom-gold.jpg ]</text></svg>'">
+                        <div class="room-badge badge-popular">MOST POPULAR</div>
+                    </div>
+                    <div class="room-details">
+                        <h3>Executive Double Room</h3>
+                        <div class="room-price">KES 5,113 <span>/ night</span></div>
+                        <ul class="room-features">
+                            <li>1 Double Bed</li>
+                            <li><strong>Breakfast Included</strong></li>
+                            <li>Free High-Speed Wi-Fi</li>
+                            <li>Free Secure Parking</li>
+                            <li>Premium Bathroom Amenities</li>
+                        </ul>
+                        <a href="#book" class="btn btn-gold" onclick="selectRoom('Executive Double')">Book This Room</a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center fade-in">
+                <p class="ota-hint">💡 Booking direct saves you up to 15% vs Expedia & Hotels.com fees.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. HOTEL GALLERY, PROMO & AMENITIES SECTION -->
+    <section class="section-padding amenities-section" id="amenities">
+        <div class="container">
+            <div class="section-header text-center fade-in">
+                <h2>Experience The Centurion</h2>
+                <p>From welcoming lounges to authentic local dining, explore our vibrant spaces.</p>
+            </div>
+
+            <!-- 4-Grid Image Showcase -->
+            <div class="facilities-showcase fade-in">
+                <!-- Entrance / Walkway -->
+                <div class="showcase-item">
+                    <img src="exterior-entrance.jpg" alt="Beautiful exterior walkway with garden and flamingo artwork" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\'><rect width=\'100%\' height=\'100%\' fill=\'%23e0d8cc\'/><text x=\'50%\' y=\'50%\' font-family=\'sans-serif\' font-size=\'16\' fill=\'%231a1a2e\' text-anchor=\'middle\' dy=\'.3em\'>exterior-entrance.jpg</text></svg>'">
+                    <div class="showcase-overlay">
+                        <h4>Warm Welcome</h4>
+                        <p>Beautiful garden walkways setting the mood.</p>
+                    </div>
+                </div>
+
+                <!-- Reception / Lobby -->
+                <div class="showcase-item">
+                    <img src="reception.jpg" alt="Indoor wooden reception counter and staircase" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\'><rect width=\'100%\' height=\'100%\' fill=\'%23e0d8cc\'/><text x=\'50%\' y=\'50%\' font-family=\'sans-serif\' font-size=\'16\' fill=\'%231a1a2e\' text-anchor=\'middle\' dy=\'.3em\'>reception.jpg</text></svg>'">
+                    <div class="showcase-overlay">
+                        <h4>24/7 Reception</h4>
+                        <p>Our friendly staff is always ready to assist you.</p>
+                    </div>
+                </div>
+                
+                <!-- Food Plate -->
+                <div class="showcase-item">
+                    <img src="food-plate.jpg" alt="Plate of fresh local food, meat, greens and avocado" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\'><rect width=\'100%\' height=\'100%\' fill=\'%23e0d8cc\'/><text x=\'50%\' y=\'50%\' font-family=\'sans-serif\' font-size=\'16\' fill=\'%231a1a2e\' text-anchor=\'middle\' dy=\'.3em\'>food-plate.jpg</text></svg>'">
+                    <div class="showcase-overlay">
+                        <h4>Local Cuisine</h4>
+                        <p>Authentic, freshly prepared Kenyan dishes.</p>
+                    </div>
+                </div>
+
+                <!-- Parking Lot Image -->
+                <div class="showcase-item">
+                    <img src="parking.jpg" alt="Shaded secure parking lot at Centurion Hotel" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\'><rect width=\'100%\' height=\'100%\' fill=\'%23e0d8cc\'/><text x=\'50%\' y=\'50%\' font-family=\'sans-serif\' font-size=\'16\' fill=\'%231a1a2e\' text-anchor=\'middle\' dy=\'.3em\'>parking.jpg</text></svg>'">
+                    <div class="showcase-overlay">
+                        <h4>Secure Parking</h4>
+                        <p>Ample, shaded parking space free for all guests.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dining Promo Box (Featuring the Food Menu Flyer) -->
+            <div class="dining-promo fade-in">
+                <div class="promo-text">
+                    <h3>Taste The Best of Juja</h3>
+                    <p>Whether you're visiting for business or leisure, our restaurant offers unbeatable deals for groups and families.</p>
+                    <ul class="room-features" style="margin-bottom: 2rem;">
+                        <li><strong>Kienyeji Chicken Sets:</strong> Grilled with garlic-honey</li>
+                        <li><strong>Broiler Chicken Sets:</strong> Oven baked to perfection</li>
+                        <li>Served with Ugali, Fries, Mukimo, or Chapati</li>
+                    </ul>
+                    <a href="https://wa.me/254707881166" class="btn btn-gold" target="_blank">Order Ahead on WhatsApp</a>
+                </div>
+                <div class="promo-image">
+                    <!-- Food Menu Flyer -->
+                    <img src="food-menu.jpg" alt="Family Merry Sets food menu flyer at Centurion Hotel" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100%\' height=\'100%\'><rect width=\'100%\' height=\'100%\' fill=\'%23e0d8cc\'/><text x=\'50%\' y=\'50%\' font-family=\'sans-serif\' font-size=\'20\' fill=\'%231a1a2e\' text-anchor=\'middle\' dy=\'.3em\'>[ Image: food-menu.jpg ]</text></svg>'">
+                </div>
+            </div>
+
+            <div class="section-header text-center fade-in">
+                <h2>Everything You Need, All Included</h2>
+            </div>
+
+            <!-- Amenities Icon Grid -->
+            <div class="amenities-grid">
+                <div class="amenity-card fade-in">
+                    <div class="amenity-icon">🅿️</div>
+                    <h4>Free Parking</h4>
+                    <p>Secure, on-site shaded parking available 24/7 for all our guests.</p>
+                </div>
+                <div class="amenity-card fade-in" style="transition-delay: 0.1s;">
+                    <div class="amenity-icon">📶</div>
+                    <h4>Free Wi-Fi</h4>
+                    <p>High-speed internet access throughout the hotel premises.</p>
+                </div>
+                <div class="amenity-card fade-in" style="transition-delay: 0.2s;">
+                    <div class="amenity-icon">🚐</div>
+                    <h4>Airport Shuttle</h4>
+                    <p>Convenient transfers available upon request for easy travel.</p>
+                </div>
+                <div class="amenity-card fade-in" style="transition-delay: 0.3s;">
+                    <div class="amenity-icon">🍽️</div>
+                    <h4>Restaurant & Dining</h4>
+                    <p>Family dining with delicious local and continental cuisines.</p>
+                </div>
+                <div class="amenity-card fade-in" style="transition-delay: 0.4s;">
+                    <div class="amenity-icon">📺</div>
+                    <h4>Sports Bar</h4>
+                    <p>Catch up on live games with premium drinks and great company.</p>
+                </div>
+                <div class="amenity-card fade-in" style="transition-delay: 0.5s;">
+                    <div class="amenity-icon">🎠</div>
+                    <h4>Kids' Play Area</h4>
+                    <p>A safe, fun environment for children to enjoy their stay.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. EXPLORE NEARBY SECTION -->
+    <section class="section-padding explore-section" id="explore">
+        <div class="container">
+            <div class="section-header text-center fade-in">
+                <h2>Explore What's Around You</h2>
+                <p>Centurion Hotel is your perfect base for Thika & Juja's top attractions.</p>
+            </div>
+
+            <div class="explore-grid">
+                <div class="explore-card fade-in">
+                    <div class="explore-icon">🌊</div>
+                    <h4>Chania Falls</h4>
+                    <p>🚗 9 mins drive</p>
+                </div>
+                <div class="explore-card fade-in" style="transition-delay: 0.1s;">
+                    <div class="explore-icon">🏞️</div>
+                    <h4>Thika Falls</h4>
+                    <p>🚗 13 mins drive</p>
+                </div>
+                <div class="explore-card fade-in" style="transition-delay: 0.2s;">
+                    <div class="explore-icon">🌺</div>
+                    <h4>Christina Wangari</h4>
+                    <p>🚗 12 mins drive</p>
+                </div>
+                <div class="explore-card fade-in" style="transition-delay: 0.3s;">
+                    <div class="explore-icon">⛲</div>
+                    <h4>Fountain Brook</h4>
+                    <p>🚗 15 mins drive</p>
+                </div>
+                <div class="explore-card fade-in" style="transition-delay: 0.4s;">
+                    <div class="explore-icon">🌿</div>
+                    <h4>JKUAT SAJOREC</h4>
+                    <p>🚗 25 mins drive</p>
+                </div>
+                <div class="explore-card fade-in" style="transition-delay: 0.5s;">
+                    <div class="explore-icon">🌴</div>
+                    <h4>Tropical Gardens</h4>
+                    <p>🚗 24 mins drive</p>
+                </div>
+                <div class="explore-card fade-in" style="transition-delay: 0.6s;">
+                    <div class="explore-icon">☕</div>
+                    <h4>Karunguru Coffee</h4>
+                    <p>🚗 27 mins drive</p>
+                </div>
+                <div class="explore-card fade-in" style="transition-delay: 0.7s;">
+                    <div class="explore-icon">🎢</div>
+                    <h4>Gravity Park</h4>
+                    <p>🚗 34 mins drive</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. REVIEWS SECTION -->
+    <section class="section-padding reviews-section" id="reviews">
+        <div class="container text-center">
+            <div class="section-header fade-in">
+                <h2>What Our Guests Say</h2>
+                <div class="rating-badge">
+                    <span class="stars">★★★★★</span>
+                    <span>3.8 / 5 based on 953 Google Reviews</span>
+                </div>
+            </div>
+
+            <div class="reviews-grid text-left">
+                <div class="review-card fade-in">
+                    <div class="stars" style="margin-bottom:10px;">★★★★★</div>
+                    <p class="review-text">Great value for money! The rooms were clean, and we really loved spending our evening at the sports bar. The staff made us feel at home.</p>
+                    <div class="reviewer-info">
+                        <span class="reviewer-name">James M.</span>
+                        <span class="review-date">Recent Guest</span>
+                    </div>
+                </div>
+                <div class="review-card fade-in" style="transition-delay: 0.2s;">
+                    <div class="stars" style="margin-bottom:10px;">★★★★☆</div>
+                    <p class="review-text">Perfect location for visiting Thika Falls and surrounding areas. The family dining was excellent, and the kids enjoyed the play area immensely.</p>
+                    <div class="reviewer-info">
+                        <span class="reviewer-name">Wanjiku N.</span>
+                        <span class="review-date">Family Traveler</span>
+                    </div>
+                </div>
+                <div class="review-card fade-in" style="transition-delay: 0.4s;">
+                    <div class="stars" style="margin-bottom:10px;">★★★★★</div>
+                    <p class="review-text">Clean rooms, comfortable beds. The free parking and reliable Wi-Fi were huge bonuses for my business trip. Highly recommend booking directly.</p>
+                    <div class="reviewer-info">
+                        <span class="reviewer-name">David O.</span>
+                        <span class="review-date">Business Traveler</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. DIRECT BOOKING FORM SECTION -->
+    <section class="section-padding booking-section" id="book">
+        <div class="container booking-container">
+            <div class="booking-info fade-in">
+                <div class="section-header">
+                    <h2>Book Direct & Save</h2>
+                    <p>Skip the middleman. Reserve directly with us for exclusive perks and personalized service.</p>
+                </div>
+                
+                <div class="booking-benefits">
+                    <ul>
+                        <li>Best Rate Guaranteed</li>
+                        <li>Free Cancellation up to 24h</li>
+                        <li>No OTA Booking Fees</li>
+                        <li>Instant Confirmation</li>
+                    </ul>
+                </div>
+
+                <div class="contact-info-box">
+                    <p>📞 <a href="tel:0707881166">0707 881166</a></p>
+                    <p>🌐 <a href="https://centurionhotel.co.ke" target="_blank">centurionhotel.co.ke</a></p>
+                    <p>📍 Off Thika Super Highway, Juja</p>
+                </div>
+            </div>
+
+            <div class="booking-form-wrapper fade-in" style="transition-delay: 0.2s;">
+                <h3>Reservation Request</h3>
+                <form id="booking-form">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" class="form-control" required placeholder="John Doe">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" required placeholder="john@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control" required value="+254 " placeholder="+254 700 000000">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="checkIn">Check-in Date</label>
+                            <input type="date" id="checkIn" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="checkOut">Check-out Date</label>
+                            <input type="date" id="checkOut" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="roomType">Room Type</label>
+                            <select id="roomType" class="form-control" required>
+                                <option value="" disabled selected>Select a room</option>
+                                <option value="Standard Double">Standard Double (KES 3,754)</option>
+                                <option value="Executive Double">Executive Double (KES 5,113)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="guests">Guests</label>
+                            <select id="guests" class="form-control" required>
+                                <option value="1">1 Person</option>
+                                <option value="2" selected>2 People</option>
+                                <option value="3">3 People</option>
+                                <option value="4+">4+ People</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="requests">Special Requests (Optional)</label>
+                        <textarea id="requests" class="form-control" placeholder="Arrival time, extra bed, etc."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-gold btn-submit" id="submitBtn">Confirm My Booking</button>
+                    
+                    <div class="secure-text">
+                        🔒 Your information is safe. No payment required online.
+                    </div>
+
+                    <div class="success-message" id="successMsg">
+                        Thank you! We'll confirm your booking via WhatsApp or Email within 2 hours.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. LOCATION SECTION -->
+    <section class="section-padding location-section" id="location">
+        <div class="container">
+            <div class="section-header text-center fade-in">
+                <h2>Find Us Easily</h2>
+                <p>Conveniently located just off the highway, perfect for travelers and locals alike.</p>
+            </div>
+
+            <div class="location-container">
+                <div class="map-wrapper fade-in">
+                    <iframe src="https://maps.google.com/maps?q=Centurion+Hotel+Kenya+Juja&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                
+                <div class="location-details fade-in" style="transition-delay: 0.2s;">
+                    <h3>Centurion Hotel Kenya</h3>
+                    <div class="address-box">
+                        <p>📍 <strong>Address:</strong> Off Thika Super Highway, Juja, Kenya</p>
+                        <p> landmarks: <strong>Landmark:</strong> 5 mins from JKUAT Main Gate</p>
+                        <p>📞 <strong>Phone:</strong> <a href="tel:0707881166">0707 881166</a></p>
+                        <p>⏰ <strong>Check-in:</strong> 14:00 | <strong>Check-out:</strong> 10:00</p>
+                    </div>
+                    <div>
+                        <a href="https://wa.me/254707881166" target="_blank" class="btn btn-gold">Chat on WhatsApp</a>
+                        <a href="tel:0707881166" class="btn btn-outline-gold" style="margin-left: 10px;">Call Reception</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. CTA BANNER -->
+    <section class="cta-banner fade-in">
+        <div class="container">
+            <h2>Don't Pay OTA Fees — Book With Us Directly</h2>
+            <p>Call 0707 881166 or fill out our quick form for the best guaranteed rate.</p>
+            <div class="cta-banner-btns">
+                <a href="#book" class="btn btn-primary" style="background:#1a1a2e; color:#fff; border-color:#1a1a2e;">Book Now</a>
+                <a href="tel:0707881166" class="btn btn-outline-white" style="border-color:#1a1a2e; color:#1a1a2e;">Call Us: 0707 881166</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand fade-in">
+                    <a href="#" class="logo" style="font-size: 1.2rem;">
+                        <span>⭐</span> CENTURION
+                    </a>
+                    <p>High-end feel. Local heart. Premium stays just off Thika Super Highway.</p>
+                    <a href="#book" class="btn btn-outline-gold" style="padding: 8px 20px; font-size: 0.9rem;">Book Direct & Save</a>
+                </div>
+                
+                <div class="footer-links fade-in" style="transition-delay: 0.1s;">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#rooms">Rooms & Rates</a></li>
+                        <li><a href="#explore">Local Attractions</a></li>
+                        <li><a href="#reviews">Guest Reviews</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links fade-in" style="transition-delay: 0.2s;">
+                    <h4>Amenities</h4>
+                    <ul>
+                        <li>Free Parking</li>
+                        <li>High-Speed Wi-Fi</li>
+                        <li>Restaurant & Bar</li>
+                        <li>Airport Shuttle</li>
+                    </ul>
+                </div>
+
+                <div class="footer-contact fade-in" style="transition-delay: 0.3s;">
+                    <h4>Contact Us</h4>
+                    <p>Juja, Kenya</p>
+                    <p><a href="tel:0707881166">0707 881166</a></p>
+                    <p><a href="https://centurionhotel.co.ke" target="_blank">centurionhotel.co.ke</a></p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook">f</a>
+                        <a href="#" aria-label="Instagram">ig</a>
+                        <a href="#" aria-label="Twitter">X</a>
+                        <a href="https://wa.me/254707881166" target="_blank" aria-label="WhatsApp">W</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Centurion Hotel Kenya. All rights reserved.</p>
+                <div style="display:flex; gap:15px;">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/254707881166" class="float-wa" target="_blank" aria-label="Chat with us on WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+        </svg>
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        const navLinksItems = document.querySelectorAll('.nav-links a');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        navLinksItems.forEach(item => {
+            item.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // 2. Sticky Navbar & Background Color Change
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 3. Set Minimum Date for Bookings (Today)
+        const checkInInput = document.getElementById('checkIn');
+        const checkOutInput = document.getElementById('checkOut');
+        const today = new Date().toISOString().split('T')[0];
+        
+        checkInInput.setAttribute('min', today);
+        checkInInput.addEventListener('change', function() {
+            checkOutInput.setAttribute('min', this.value);
+            // Auto set checkout to next day if empty or invalid
+            if(!checkOutInput.value || checkOutInput.value <= this.value) {
+                let nextDay = new Date(this.value);
+                nextDay.setDate(nextDay.getDate() + 1);
+                checkOutInput.value = nextDay.toISOString().split('T')[0];
+            }
+        });
+
+        // 4. Pre-select Room Function
+        window.selectRoom = function(roomName) {
+            const roomSelect = document.getElementById('roomType');
+            roomSelect.value = roomName;
+        };
+
+        // 5. Form Submission Logic
+        const bookingForm = document.getElementById('booking-form');
+        const submitBtn = document.getElementById('submitBtn');
+        const successMsg = document.getElementById('successMsg');
+
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // UI Update simulating processing
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Processing...';
+            submitBtn.style.opacity = '0.7';
+            submitBtn.disabled = true;
+
+            // Simulate API / Email sent
+            setTimeout(() => {
+                submitBtn.textContent = originalText;
+                submitBtn.style.opacity = '1';
+                submitBtn.disabled = false;
+                
+                // Show success message
+                successMsg.style.display = 'block';
+                bookingForm.reset();
+                document.getElementById('phone').value = "+254 "; // reset prefix
+                
+                // Hide message after 5 seconds
+                setTimeout(() => {
+                    successMsg.style.display = 'none';
+                }, 5000);
+            }, 1500);
+        });
+
+        // 6. Intersection Observer for Fade-Ins and Counter Animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const runCounters = (element) => {
+            const counters = element.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const duration = 2000; // 2 seconds
+                const increment = target / (duration / 16); // 60fps
+                
+                let current = 0;
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.innerText = Math.ceil(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCounter();
+            });
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('appear');
+                    
+                    // Trigger counters if it's the trust bar section
+                    if (entry.target.classList.contains('trust-item')) {
+                        runCounters(entry.target);
+                    }
+                    
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // 7. Hero Canvas Particles Animation (Subtle dust/grain floating)
+        const canvas = document.getElementById('hero-canvas');
+        const ctx = canvas.getContext('2d');
+        let particlesArray;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = document.querySelector('.hero').offsetHeight;
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor(x, y, size, speedY, speedX) {
+                this.x = x;
+                this.y = y;
+                this.size = size;
+                this.speedY = speedY;
+                this.speedX = speedX;
+                this.color = `rgba(201, 164, 74, ${Math.random() * 0.4})`; // Gold with low opacity
+            }
+            update() {
+                this.y -= this.speedY;
+                this.x += this.speedX;
+                if (this.y < 0) {
+                    this.y = canvas.height;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particlesArray =[];
+            let numberOfParticles = (canvas.width * canvas.height) / 15000; // Density
+            if(numberOfParticles > 100) numberOfParticles = 100; // Max cap
+            
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 2) + 0.5;
+                let x = Math.random() * canvas.width;
+                let y = Math.random() * canvas.height;
+                let speedY = (Math.random() * 0.5) + 0.1;
+                let speedX = (Math.random() * 0.4) - 0.2;
+                particlesArray.push(new Particle(x, y, size, speedY, speedX));
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+    </script>
+</body>
+</html>
